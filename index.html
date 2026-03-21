@@ -245,18 +245,43 @@
             </div>
         </div>
     </div>
-    <script>
-        // Verifica che config.js sia caricato
-        window.configLoaded = false;
-    </script>
-    <script>
-        // Carica la configurazione appropriata basata sull'ambiente
-        const isProduction = window.location.hostname.includes('github.io');
-        const configFile = isProduction ? 'config.prod.js' : 'config.dev.js';
-        document.write(`<script src="${configFile}" onload="window.configLoaded = true"><\/script>`);
-    </script>
+
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="assets/js/script.js"></script>
+
+    <script type="module">
+        // Importa le funzioni di Firebase dai CDN ufficiali
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        // La tua configurazione Firebase (può stare nel frontend tranquillamente)
+        const firebaseConfig = {
+            apiKey: "AIzaSyBwlg1wczscb6AjCo1s6-R68U6SvoC9_zE",
+            authDomain: "dokkan-ha-build.firebaseapp.com",
+            projectId: "dokkan-ha-build",
+            storageBucket: "dokkan-ha-build.firebasestorage.app",
+            messagingSenderId: "380714143932",
+            appId: "1:380714143932:web:56cd0e9fcb8a33d85000b9"
+        };
+
+        try {
+            // 1. Inizializza l'app
+            const app = initializeApp(firebaseConfig);
+            
+            // 2. Inizializza Firestore (il database)
+            const db = getFirestore(app);
+
+            // 3. Rende queste variabili disponibili globalmente per il tuo file script.js
+            window.db = db;
+            window.collection = collection;
+            window.getDocs = getDocs;
+            
+            console.log("Firebase inizializzato correttamente!");
+        } catch (error) {
+            console.error("Errore durante l'inizializzazione di Firebase:", error);
+        }
+    </script>
+
+    <script src="assets/js/script.js" defer></script>
     
     <footer class="bg-gray-800 text-white py-4 mt-8">
         <div class="bg-gray-800 text-white text-sm py-2 text-center">
@@ -270,4 +295,4 @@
         </div>
     </footer>
 </body>
-</html> 
+</html>
