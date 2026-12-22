@@ -1,88 +1,61 @@
-# Dokkan Battle Hidden Abilities Database
+# Dokkan Battle Hidden Potential Database
 
-Un database web interattivo per Dokkan Battle che permette di cercare e visualizzare i personaggi con le loro abilità nascoste (Hidden Potential).
+Database web per Dokkan Battle: cerca i personaggi e mostra la build di Hidden Potential (Critical, Additional, Dodge).
+Sito statico pubblicato su GitHub Pages: https://thegvr3.github.io/dokkan-database/
 
-## Descrizione
-
-Questa applicazione web permette agli utenti di:
-- Cercare personaggi per nome
-- Filtrare per categoria (Super/Extreme)
-- Filtrare per tipo (AGL/TEQ/INT/STR/PHY)
-- Visualizzare i valori di Critical, Additional e Dodge per ogni personaggio
-- Navigare tra le pagine di risultati
-
-## Tecnologie Utilizzate
-
-- **HTML5**
-- **CSS3** (Tailwind CSS)
-- **JavaScript** (jQuery)
-- **Supabase** (Database)
-
-## Struttura del Progetto
+## Struttura
 
 ```
-dokkan-database/
-├── index.html        # Pagina principale
-├── script.js         # Logica dell'applicazione
-├── config.prod.js    # Configurazione per produzione
-├── config.dev.js     # Configurazione per sviluppo (non committato)
-├── img/              # Cartella immagini
-│   ├── Pot_skill_critical.webp
-│   ├── Pot_skill_additional.webp
-│   └── Pot_skill_dodge.webp
-└── README.md
+index.html                 # Lista con ricerca, filtri e paginazione
+pages/                     # character.html, legend.html, credits.html
+assets/js/                 # script.js (lista), character.js (dettaglio)
+assets/css/input.css       # Sorgente Tailwind
+assets/css/tailwind.css    # CSS compilato (generato, da committare)
+data/units.json            # Export della collezione Firestore (generato, da committare)
+scripts/                   # export-units.mjs (export Firestore), generate-icons.mjs (icone)
+img/                       # Immagini unità, badge, icone
 ```
 
-## Configurazione
+## Dati
 
-Il progetto utilizza due file di configurazione:
-- `config.dev.js` per lo sviluppo locale
-- `config.prod.js` per l'ambiente di produzione (GitHub Pages)
+I dati sono gestiti in **Firebase Firestore** (collezione `dokkan_units`), ma il sito **non legge Firestore a runtime**:
+legge `data/units.json`, così ogni visita non consuma letture e la pagina carica subito.
 
-Entrambi i file devono avere questa struttura:
+Dopo aver modificato i dati su Firestore:
 
-```javascript
-window.ENV = {
-    SUPABASE_URL: 'your-supabase-url',
-    SUPABASE_KEY: 'your-supabase-anon-key'
-};
+```bash
+npm install            # solo la prima volta
+npm run export:units   # rigenera data/units.json
+git add data/units.json && git commit -m "update units" && git push
 ```
 
-## Installazione
+## Stile
 
-1. Clona il repository:
-   ```bash
-   git clone https://github.com/tuousername/dokkan-database.git
-   ```
-2. Crea un file `config.dev.js` con le tue credenziali Supabase.
-3. Apri `index.html` nel tuo browser.
+Tailwind CSS v3 compilato (non più il CDN). Se aggiungi classi Tailwind nuove in HTML o JS:
 
-## Deployment
+```bash
+npm run build:css      # oppure npm run watch:css durante lo sviluppo
+```
 
-Il progetto è configurato per essere deployato su **GitHub Pages**. Il file `config.prod.js` verrà utilizzato automaticamente quando il sito è hostato su `github.io`.
+`npm run build` esegue entrambi i passaggi.
 
-## Funzionalità
+## Icone e immagine social
 
-### Ricerca
-- Ricerca testuale per nome del personaggio
-- Filtri per categoria (**Super/Extreme**)
-- Filtri per tipo (**AGL/TEQ/INT/STR/PHY**)
+Favicon, icone PWA e `assets/img/og-image.jpg` sono generate da `scripts/generate-icons.mjs`:
 
-### Paginazione
-- 20 risultati per pagina
-- Navigazione tra le pagine
-- Indicatore del numero totale di pagine
+```bash
+npm run build:icons
+```
 
-### Visualizzazione
-- Card per ogni personaggio con:
-  - Immagine
-  - Nome
-  - Categoria
-  - Tipo
-  - Valori Hidden Potential (**Critical, Additional, Dodge**)
+## Sviluppo locale
+
+Serve un server statico (il `fetch` di `units.json` non funziona aprendo il file con `file://`):
+
+```bash
+npx http-server .
+```
 
 ## Note Legali
 
-**DRAGON BALL Z: DOKKAN BATTLE** è un marchio registrato di **BANDAI NAMCO Entertainment Inc.**  
-Questo è un fan site non ufficiale senza scopo di lucro.  
-Tutti i contenuti appartengono ai rispettivi proprietari.
+**DRAGON BALL Z: DOKKAN BATTLE** è un marchio registrato di **BANDAI NAMCO Entertainment Inc.**
+Questo è un fan site non ufficiale senza scopo di lucro. Tutti i contenuti appartengono ai rispettivi proprietari.

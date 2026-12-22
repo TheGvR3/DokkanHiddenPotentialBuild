@@ -15,26 +15,27 @@
     <meta property="og:description" content="Find the best Hidden Potential builds for your Dokkan Battle characters">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://thegvr3.github.io/dokkan-database/">
-    <meta property="og:image" content="img/og-image.webp">
+    <meta property="og:image" content="https://thegvr3.github.io/dokkan-database/assets/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Dokkan Battle Hidden Potential Database">
     <meta name="twitter:description" content="Complete Hidden Potential Database for Dokkan Battle">
-    <meta name="twitter:image" content="img/og-image.webp">
+    <meta name="twitter:image" content="https://thegvr3.github.io/dokkan-database/assets/img/og-image.jpg">
     
     <!-- Canonical URL -->
     <link rel="canonical" href="https://thegvr3.github.io/dokkan-database/">
     
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="assets/img/icons/favicon.ico">
+    <link rel="icon" href="assets/img/icons/favicon.ico" sizes="48x48">
+    <link rel="icon" href="assets/img/icons/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icons/apple-touch-icon.png">
     
-    <!-- Preconnect for external resources -->
-    <link rel="preconnect" href="https://cdn.tailwindcss.com">
-    <link rel="preconnect" href="https://code.jquery.com">
+    <link rel="preload" href="data/units.json" as="fetch" type="application/json" crossorigin>
     
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/tailwind.css">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -49,7 +50,7 @@
         "url": "https://github.com/TheGvR3"
       },
       "inLanguage": "en",
-      "license": "https://thegvr3.github.io/dokkan-database/credits.html"
+      "url": "https://thegvr3.github.io/dokkan-database/"
     }
     </script>
     <meta name="theme-color" content="#1F2937">
@@ -225,7 +226,7 @@
                 </button>
             </div>
             <span id="page-info" class="text-gray-700 text-sm sm:text-base">
-                Pagina <span id="current-page-num">1</span> di <span id="total-pages">1</span>
+                Page <span id="current-page-num">1</span> of <span id="total-pages">1</span>
             </span>
             <div class="flex gap-1 sm:gap-2">
                 <button 
@@ -248,38 +249,6 @@
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-    <script type="module">
-        // Importa le funzioni di Firebase dai CDN ufficiali
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
-
-        // La tua configurazione Firebase (può stare nel frontend tranquillamente)
-        const firebaseConfig = {
-            apiKey: "AIzaSyBwlg1wczscb6AjCo1s6-R68U6SvoC9_zE",
-            authDomain: "dokkan-ha-build.firebaseapp.com",
-            projectId: "dokkan-ha-build",
-            storageBucket: "dokkan-ha-build.firebasestorage.app",
-            messagingSenderId: "380714143932",
-            appId: "1:380714143932:web:56cd0e9fcb8a33d85000b9"
-        };
-
-        try {
-            // 1. Inizializza l'app
-            const app = initializeApp(firebaseConfig);
-            
-            // 2. Inizializza Firestore (il database)
-            const db = getFirestore(app);
-
-            // 3. Rende queste variabili disponibili globalmente per il tuo file script.js
-            window.db = db;
-            window.collection = collection;
-            window.getDocs = getDocs;
-            
-            console.log("Firebase inizializzato correttamente!");
-        } catch (error) {
-            console.error("Errore durante l'inizializzazione di Firebase:", error);
-        }
-    </script>
 
     <script src="assets/js/script.js" defer></script>
     

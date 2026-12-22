@@ -8,7 +8,11 @@
     <meta name="description" content="Detailed character information and Hidden Potential build guide for Dokkan Battle characters">
     <meta name="author" content="Ivano Saracino">
     
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="../assets/img/icons/favicon.ico" sizes="48x48">
+    <link rel="icon" href="../assets/img/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../assets/img/icons/apple-touch-icon.png">
+    <meta name="theme-color" content="#1F2937">
+    <link rel="stylesheet" href="../assets/css/tailwind.css">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <body class="bg-gray-100">
@@ -33,35 +37,6 @@
         </a>
     </div>
 
-    <script type="module">
-        // Importa le funzioni, incluse query e where che servono per questa pagina specifica
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyBwlg1wczscb6AjCo1s6-R68U6SvoC9_zE",
-            authDomain: "dokkan-ha-build.firebaseapp.com",
-            projectId: "dokkan-ha-build",
-            storageBucket: "dokkan-ha-build.firebasestorage.app",
-            messagingSenderId: "380714143932",
-            appId: "1:380714143932:web:56cd0e9fcb8a33d85000b9"
-        };
-
-        try {
-            const app = initializeApp(firebaseConfig);
-            const db = getFirestore(app);
-
-            // Espone le funzioni per character.js
-            window.db = db;
-            window.collection = collection;
-            window.getDocs = getDocs;
-            window.query = query;
-            window.where = where;
-            
-        } catch (error) {
-            console.error("Errore durante l'inizializzazione di Firebase:", error);
-        }
-    </script>
 
     <script src="../assets/js/character.js" defer></script>
 </body>
